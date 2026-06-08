@@ -94,24 +94,24 @@ Defined in [routes/accountsRoutes.js](routes/accountsRoutes.js)
   - Customers only see their own accounts.
   - Staff roles can view all accounts.
 
-- POST /api/accounts
-  - Requires roles: Owner, Manager, Staff.
+  - POST /api/accounts
+  - Requires roles: ceo, Manager, Staff.
   - Validates customerId, accountType, currencyCode, etc.
   - Inserts account row in [controllers/accountsController.js](controllers/accountsController.js).
 
 ### Transactions
 Defined in [routes/transactionsRoutes.js](routes/transactionsRoutes.js)
 
-- POST /api/transactions/deposit
-  - Roles: Owner, Manager, Cashier.
+  - POST /api/transactions/deposit
+  - Roles: ceo, Manager, Cashier.
   - Calls stored procedure sp_deposit.
 
-- POST /api/transactions/withdraw
-  - Roles: Owner, Manager, Cashier.
+  - POST /api/transactions/withdraw
+  - Roles: ceo, Manager, Cashier.
   - Calls stored procedure sp_withdraw.
 
-- POST /api/transactions/transfer
-  - Roles: Owner, Manager, Cashier, Customer.
+  - POST /api/transactions/transfer
+  - Roles: ceo, Manager, Cashier, Customer.
   - Calls stored procedure sp_transfer.
   - Also sets app.txn_city and app.txn_country for fraud engine context when provided.
 
@@ -120,15 +120,15 @@ All transaction endpoints run inside BEGIN/COMMIT/ROLLBACK logic in [controllers
 ### Fraud Alerts
 Defined in [routes/fraudRoutes.js](routes/fraudRoutes.js)
 
-- GET /api/fraud-alerts
-  - Roles: Owner, Manager, Finance Director.
+  - GET /api/fraud-alerts
+  - Roles: ceo, Manager, Finance Director.
   - Returns latest alerts.
 
 ### Audit Logs
 Defined in [routes/auditRoutes.js](routes/auditRoutes.js)
 
-- GET /api/audit-logs
-  - Roles: Owner, Manager, Finance Director.
+  - GET /api/audit-logs
+  - Roles: ceo, Manager, Finance Director.
   - Returns latest audit events.
 
 ## 5) SQL and Database Dependencies

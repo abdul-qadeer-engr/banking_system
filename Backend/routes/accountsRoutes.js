@@ -33,7 +33,7 @@ router.get(
 router.post(
   '/',
   authenticate,
-  authorize(['Owner', 'Manager', 'Staff']),
+  authorize(['ceo', 'Manager', 'Staff']),
   validate(createSchema),
   asyncHandler(createAccount)
 );

@@ -14,7 +14,7 @@ function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const canViewRiskData = ['Owner', 'Manager', 'Finance Director'].includes(user.role);
+  const canViewRiskData = ['ceo', 'Manager', 'Finance Director'].includes(user.role);
 
   useEffect(() => {
     const loadDashboardData = async () => {

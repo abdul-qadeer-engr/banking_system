@@ -5,8 +5,8 @@ const navItems = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/accounts', label: 'Accounts' },
   { to: '/transactions', label: 'Transactions' },
-  { to: '/fraud-alerts', label: 'Fraud Alerts', roles: ['Owner', 'Manager', 'Finance Director'] },
-  { to: '/admin', label: 'Admin Panel', roles: ['Owner', 'Manager'] }
+  { to: '/fraud-alerts', label: 'Fraud Alerts', roles: ['ceo', 'Manager', 'Finance Director'] },
+  { to: '/admin', label: 'Admin Panel', roles: ['ceo', 'Manager'] }
 ];
 
 function Layout({ children }) {

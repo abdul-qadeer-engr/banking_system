@@ -1,9 +1,12 @@
 const dotenv = require('dotenv');
+const path = require('path');
 
-dotenv.config();
+// Ensure we load the Backend/.env file even when the process cwd is the repository root
+dotenv.config({ path: path.join(__dirname, '..', '.env') });
 
 const env = {
-  port: Number(process.env.PORT || 5000),
+  // Prefer APP_PORT to avoid conflicts with system-wide PORT (e.g., PostgreSQL)
+  port: Number(process.env.APP_PORT || process.env.PORT || 5000),
   nodeEnv: process.env.NODE_ENV || 'development',
   databaseUrl: process.env.DATABASE_URL,
   redisUrl: process.env.REDIS_URL || '',

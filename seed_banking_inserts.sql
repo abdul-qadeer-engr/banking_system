@@ -7,7 +7,7 @@ BEGIN;
 -- Ensure required roles exist.
 INSERT INTO roles (role_name, description)
 VALUES
-    ('Owner', 'System owner with full authority'),
+    ('ceo', 'System owner with full authority'),
     ('Manager', 'Branch operations and approvals'),
     ('Finance Director', 'Financial oversight and reporting'),
     ('Staff', 'General operations staff'),
@@ -39,7 +39,7 @@ SELECT
     NOW()
 FROM (
     VALUES
-        ('Owner', 'owner.admin', 'owner.admin@securebank.pk'),
+        ('ceo', 'ceo.admin', 'ceo.admin@securebank.pk'),
         ('Manager', 'manager.main', 'manager.main@securebank.pk'),
         ('Finance Director', 'finance.director', 'finance.director@securebank.pk'),
         ('Staff', 'staff.ops01', 'staff.ops01@securebank.pk'),

@@ -10,7 +10,7 @@ CREATE TABLE roles (
     description          VARCHAR(200),
     created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_roles_allowed
-        CHECK (role_name IN ('Owner', 'Manager', 'Finance Director', 'Staff', 'Cashier', 'Customer'))
+        CHECK (role_name IN ('ceo', 'Manager', 'Finance Director', 'Staff', 'Cashier', 'Customer'))
 );
 
 CREATE TABLE permissions (

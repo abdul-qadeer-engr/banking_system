@@ -53,7 +53,7 @@ function App() {
       <Route
         path="/fraud-alerts"
         element={
-          <ProtectedRoute roles={['Owner', 'Manager', 'Finance Director']}>
+          <ProtectedRoute roles={['ceo', 'Manager', 'Finance Director']}>
             <Layout>
               <FraudAlertsPage />
             </Layout>
@@ -64,7 +64,7 @@ function App() {
       <Route
         path="/admin"
         element={
-          <ProtectedRoute roles={['Owner', 'Manager']}>
+          <ProtectedRoute roles={['ceo', 'Manager']}>
             <Layout>
               <AdminPanelPage />
             </Layout>

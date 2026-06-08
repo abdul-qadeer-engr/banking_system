@@ -55,7 +55,8 @@ async function login(req, res, next) {
     return next(httpError(403, 'User is not active'));
   }
 
-  const isValid = await bcrypt.compare(password, user.password_hash);
+  const storedHash = (user.password_hash || '').toString().trim();
+  const isValid = await bcrypt.compare(password, storedHash);
   if (!isValid) {
     await logLoginAttempt({
       userId: user.user_id,

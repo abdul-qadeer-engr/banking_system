@@ -17,7 +17,7 @@ function AccountsPage() {
   const [form, setForm] = useState(initialForm);
   const [saving, setSaving] = useState(false);
 
-  const canCreate = ['Owner', 'Manager', 'Staff'].includes(user.role);
+  const canCreate = ['ceo', 'Manager', 'Staff'].includes(user.role);
 
   const fetchAccounts = async () => {
     try {

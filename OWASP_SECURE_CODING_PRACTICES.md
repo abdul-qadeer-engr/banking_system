@@ -20,7 +20,7 @@ This checklist complements the middleware examples in owasp_security_examples.js
 - Validate origin and referer on state-changing endpoints.
 
 ## 4) Authentication Security
-- Add MFA for privileged users (Owner, Manager, Finance Director).
+-- Add MFA for privileged users (ceo, Manager, Finance Director).
 - Enforce account lockout and progressive delays after failed logins.
 - Rotate session IDs on login and privilege changes.
 - Use short-lived access tokens and revocable refresh tokens.

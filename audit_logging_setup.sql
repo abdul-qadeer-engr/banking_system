@@ -217,7 +217,7 @@ COMMIT;
 -- Sample login attempts (fires login audit trigger)
 INSERT INTO login_attempts (user_id, username, is_success, failure_reason, ip_address, user_agent)
 VALUES
-    (1, 'owner.admin', TRUE, NULL, '203.0.113.10', 'Mozilla/5.0 Demo Browser'),
+    (1, 'ceo.admin', TRUE, NULL, '203.0.113.10', 'Mozilla/5.0 Demo Browser'),
     (NULL, 'unknown.user', FALSE, 'Invalid username/password', '203.0.113.11', 'Mozilla/5.0 Demo Browser');
 
 -- Sample account update audit (fires account update trigger)

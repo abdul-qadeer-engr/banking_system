@@ -18,7 +18,7 @@ CREATE TABLE roles (
     description          VARCHAR(200),
     created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_roles_allowed
-        CHECK (role_name IN ('Owner', 'Manager', 'Finance Director', 'Staff', 'Cashier', 'Customer'))
+        CHECK (role_name IN ('ceo', 'Manager', 'Finance Director', 'Staff', 'Cashier', 'Customer'))
 );
 
 CREATE TABLE permissions (
@@ -925,7 +925,7 @@ ON CONFLICT (permission_code) DO NOTHING;
 
 -- 2) Map permissions to roles
 -- Permission matrix:
--- Owner            : all permissions
+-- ceo            : all permissions
 -- Manager          : view_accounts, transfer_funds, approve_transactions, view_fraud_alerts
 -- Finance Director : view_accounts, approve_transactions, view_fraud_alerts
 -- Staff            : view_accounts
@@ -941,7 +941,7 @@ JOIN permissions p ON p.permission_code IN (
     'approve_transactions',
     'view_fraud_alerts'
 )
-WHERE r.role_name = 'Owner'
+WHERE r.role_name = 'ceo'
 ON CONFLICT (role_id, permission_id) DO NOTHING;
 
 INSERT INTO role_permissions (role_id, permission_id)
@@ -993,7 +993,7 @@ COMMIT;
 
 -- 3) SQL GRANT / REVOKE examples (database-level privileges)
 -- Create DB roles used by PostgreSQL privilege system.
-CREATE ROLE bank_owner NOLOGIN;
+CREATE ROLE bank_ceo NOLOGIN;
 CREATE ROLE bank_manager NOLOGIN;
 CREATE ROLE bank_finance_director NOLOGIN;
 CREATE ROLE bank_staff NOLOGIN;
@@ -1001,15 +1001,16 @@ CREATE ROLE bank_cashier NOLOGIN;
 CREATE ROLE bank_customer NOLOGIN;
 
 -- Let roles use and read objects in public schema.
-GRANT USAGE ON SCHEMA public TO bank_owner, bank_manager, bank_finance_director, bank_staff, bank_cashier, bank_customer;
 
-GRANT SELECT ON accounts TO bank_owner, bank_manager, bank_finance_director, bank_staff, bank_cashier;
+GRANT USAGE ON SCHEMA public TO bank_ceo, bank_manager, bank_finance_director, bank_staff, bank_cashier, bank_customer;
+
+GRANT SELECT ON accounts TO bank_ceo, bank_manager, bank_finance_director, bank_staff, bank_cashier;
 GRANT SELECT (account_id, account_number, customer_id, account_type, currency_code, balance, status, opened_at)
 ON accounts TO bank_customer;
 
-GRANT SELECT, INSERT ON transactions TO bank_owner, bank_manager, bank_cashier;
-GRANT SELECT, UPDATE (status) ON transactions TO bank_owner, bank_manager, bank_finance_director;
-GRANT SELECT ON fraud_alerts TO bank_owner, bank_manager, bank_finance_director;
+GRANT SELECT, INSERT ON transactions TO bank_ceo, bank_manager, bank_cashier;
+GRANT SELECT, UPDATE (status) ON transactions TO bank_ceo, bank_manager, bank_finance_director;
+GRANT SELECT ON fraud_alerts TO bank_ceo, bank_manager, bank_finance_director;
 
 -- Revoke examples
 REVOKE UPDATE ON accounts FROM bank_staff, bank_cashier;
@@ -1034,7 +1035,7 @@ BEGIN;
 -- Ensure required roles exist.
 INSERT INTO roles (role_name, description)
 VALUES
-    ('Owner', 'System owner with full authority'),
+    ('ceo', 'System owner with full authority'),
     ('Manager', 'Branch operations and approvals'),
     ('Finance Director', 'Financial oversight and reporting'),
     ('Staff', 'General operations staff'),
@@ -1066,7 +1067,7 @@ SELECT
     NOW()
 FROM (
     VALUES
-        ('Owner', 'owner.admin', 'owner.admin@securebank.pk'),
+        ('ceo', 'ceo.admin', 'ceo.admin@securebank.pk'),
         ('Manager', 'manager.main', 'manager.main@securebank.pk'),
         ('Finance Director', 'finance.director', 'finance.director@securebank.pk'),
         ('Staff', 'staff.ops01', 'staff.ops01@securebank.pk'),

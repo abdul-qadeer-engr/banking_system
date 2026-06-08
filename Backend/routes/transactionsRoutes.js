@@ -32,7 +32,7 @@ const transferSchema = z.object({
 router.post(
   '/deposit',
   authenticate,
-  authorize(['Owner', 'Manager', 'Cashier']),
+  authorize(['ceo', 'Manager', 'Cashier']),
   validate(depositSchema),
   asyncHandler(deposit)
 );
@@ -40,7 +40,7 @@ router.post(
 router.post(
   '/withdraw',
   authenticate,
-  authorize(['Owner', 'Manager', 'Cashier']),
+  authorize(['ceo', 'Manager', 'Cashier']),
   validate(withdrawSchema),
   asyncHandler(withdraw)
 );
@@ -48,7 +48,7 @@ router.post(
 router.post(
   '/transfer',
   authenticate,
-  authorize(['Owner', 'Manager', 'Cashier', 'Customer']),
+  authorize(['ceo', 'Manager', 'Cashier', 'Customer']),
   validate(transferSchema),
   asyncHandler(transfer)
 );

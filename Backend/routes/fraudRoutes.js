@@ -17,7 +17,7 @@ const listQuerySchema = z.object({
 router.get(
   '/',
   authenticate,
-  authorize(['Owner', 'Manager', 'Finance Director']),
+  authorize(['ceo', 'Manager', 'Finance Director']),
   validate(listQuerySchema, 'query'),
   cacheGet('fraud-alerts:list', 30),
   asyncHandler(listFraudAlerts)
